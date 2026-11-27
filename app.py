@@ -10,7 +10,7 @@ from ultralytics import YOLO
 
 st.set_page_config(page_title="RoadGuard AI | Pothole Detection", page_icon="🛣️", layout="wide")
 
-MODEL_PATH = Path(__file__).resolve().parent / "model" / "best.pt"
+MODEL_PATH = Path(__file__).resolve().parent / "best.pt"
 
 @st.cache_resource(show_spinner="Loading the trained YOLO11 model...")
 def load_detector():
