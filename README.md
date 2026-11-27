@@ -1,70 +1,31 @@
-# RoadGuard AI — Pothole Detection using YOLO11n
+## Model Evaluation
 
-**Author:** Omar Sherif Fouad  
-**Training:** NTI — Computer Vision & LLM Engineering  
-**Task:** One-class object detection of road potholes
+The YOLO11n model was fine-tuned on a Roboflow
+pothole detection dataset using Google Colab
+with an NVIDIA Tesla T4 GPU.
 
-## Project overview
+### Evaluation Results
 
-Train a pretrained Ultralytics **YOLO11n** detector on a public Roboflow pothole dataset and deploy the resulting checkpoint in a simple **Streamlit** app that predicts bounding boxes on uploaded photos.
+| Metric | Validation | Test |
+|--------|------------|------|
+| Precision | 66.1% | 63.3% |
+| Recall | 54.9% | 57.7% |
+| mAP@50 | 59.1% | 60.6% |
+| mAP@50:95 | 24.4% | 23.7% |
 
-## Dataset and attribution
+The model was evaluated on a separate test set
+containing 62 images and 279 annotated objects.
 
-- **Title:** Pothole detection YOLOv8 — version 1
-- **Publisher:** GeraPotHole, Roboflow Universe
-- **URL:** https://universe.roboflow.com/gerapothole/pothole-detection-yolov8/dataset/1
-- **License:** CC BY 4.0 (see dataset's Roboflow license information)
-- **Version:** 1; **1,434 images:** 1,251 train, 121 validation, 62 test.
+### Key Findings
 
-The dataset name includes "YOLOv8", but the exported YOLO bounding-box label format is usable with Ultralytics YOLO11. Labels are not included in this repository; the Colab notebook downloads them from Roboflow.
+- The model achieved 60.6% mAP@50 on the test set.
+- Validation and test results were relatively consistent.
+- The model can identify potholes but still misses some objects.
+- Bounding-box localization requires further improvement.
 
-## Architecture selection
+### Future Improvements
 
-YOLO11n was selected as a lightweight pretrained one-stage detector suitable for Colab T4 training and CPU-based web inference. Training uses transfer learning and a 640x640 image size.
-
-## Evaluation
-
-The Colab notebook evaluates **precision, recall, mAP@0.5, and mAP@0.5:0.95** on the validation and held-out test splits. Replace the lines below with YOUR measured test results after training (do not invent scores):
-
-| Test metric | Your result |
-|---|---|
-| Precision | Run notebook |
-| Recall | Run notebook |
-| mAP50 | Run notebook |
-| mAP50-95 | Run notebook |
-
-**Limitations:** Test set contains only 62 images, so the resulting metrics have uncertainty. Performance may vary on roads, countries, lighting, camera angles and conditions not represented by this dataset.
-
-## Run the notebook
-
-1. Open `RoadGuard_YOLO11_NTI_Colab.ipynb` in Google Colab.
-2. Set Runtime > Change runtime type > T4 GPU.
-3. Run the cells from top to bottom.
-4. Enter your Roboflow API key through the hidden prompt when asked. Do not publish your API key.
-5. Train, validate and test the model.
-6. Copy the saved weights `best.pt` into the `model/` folder of the GitHub repository.
-
-## Run the app locally
-
-```bash
-python -m venv .venv
-# Activate your virtual environment if you use one
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-## Deployment on Streamlit Community Cloud
-
-1. Create a public GitHub repository containing `app.py`, `requirements.txt`, `README.md`, the Colab notebook and `model/best.pt`.
-2. Go to https://share.streamlit.io and sign in with GitHub.
-3. Create app > select repository > branch `main` > main file path `app.py`.
-4. Select a supported Python version (3.11/3.12 are reasonable choices) and deploy.
-5. Upload a test road image and confirm boxes appear.
-
-The app uses CPU inference, so the first load may take longer than predictions in Colab's T4 environment.
-
-## License and acknowledgments
-
-- Dataset: GeraPotHole, Roboflow Universe, CC BY 4.0.
-- Ultralytics YOLO: review its AGPL-3.0 / enterprise licensing terms for your intended use.
-- This repository is an educational project, not a safety-certified road assessment system.
+- Expand the dataset with more road conditions.
+- Experiment with larger YOLO architectures.
+- Improve detection of small and irregular potholes.
+- Optimize the model for real-time deployment.
